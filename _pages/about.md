@@ -30,6 +30,6 @@ My research interests lie at the intersection of digital platforms, and informat
 
 <b>Prior Experiences</b>: Before joining ISB, I worked as a Data Scientist at HCLTech, developing machine-learning and analytics solutions for Chevron and ExxonMobil. My work focused on building and optimizing data ingestion pipelines and developing predictive models for asset management and maintenance analytics. This experience deepened my interest in how data-driven technologies shape organizations and people, ultimately motivating my transition into Information Systems and computational social science research.
 
-<b>Looking Ahead:</b> I am exploring PhD opportunities in Information Systems/Sciences and related fields. Please feel free to reach out!
+<b>Looking Ahead:</b> I am exploring PhD opportunities. Please feel free to reach out!
 
 
