@@ -61,6 +61,14 @@ h2 {
   padding-bottom: 0.45rem;
 }
 
+// The stock theme also draws a line ABOVE the Research page's group
+// headings (e.g. "Working papers"); cancel that so only the line
+// added above (after the heading text) remains.
+.publications h2.bibliography,
+.publications h2.category {
+  border-top: 0;
+}
+
 h3 {
   font-size: 1.15rem;
   margin-top: 2rem;
