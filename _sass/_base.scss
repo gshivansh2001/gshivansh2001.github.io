@@ -4,19 +4,6 @@
 
 // Typography
 
-html {
-  font-size: 106.25%; // 17px base (default is 16px); every rem size on the site scales with this
-}
-
-body {
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 400; // theme default is 300, which renders thin and small
-}
-
-// body {
-//   font-family: 'IBM Plex Sans', sans-serif;
-// }
-
 p,
 h1,
 h2,
@@ -37,6 +24,9 @@ hr {
 }
 
 table {
+  color: var(--global-text-color); // bootstrap hard-codes #212529 here, which reads lighter than the
+  // theme's pure-black body text (--global-text-color); override so tables (e.g. the news list) match
+
   td,
   th {
     font-size: 1rem;
