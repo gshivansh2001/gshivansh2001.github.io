@@ -77,6 +77,13 @@ table.table a {
   text-decoration: none;
 }
 
+// Keep paper titles on the Research page bold, in the heading font,
+// regardless of the (lighter-weight) body font used everywhere else.
+.publications ol.bibliography li .title {
+  font-family: "Sora", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+}
+
 details {
   margin: 1.25rem 0;
 }
