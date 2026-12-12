@@ -1,0 +1,273 @@
+diff --git a/_config.yml b/_config.yml
+index 5a3226a..4715d54 100644
+--- a/_config.yml
++++ b/_config.yml
+@@ -439,7 +439,7 @@ third_party_libraries:
+     version: "5.5.0"
+   google_fonts:
+     url:
+-      fonts: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
++      fonts: "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap"
+   highlightjs:
+     integrity:
+       css:
+diff --git a/_sass/_base.scss b/_sass/_base.scss
+index 3a77051..1097350 100644
+--- a/_sass/_base.scss
++++ b/_sass/_base.scss
+@@ -4,19 +4,6 @@
+ 
+ // Typography
+ 
+-html {
+-  font-size: 106.25%; // 17px base (default is 16px); every rem size on the site scales with this
+-}
+-
+-body {
+-  font-family: 'IBM Plex Sans', sans-serif;
+-  font-weight: 400; // theme default is 300, which renders thin and small
+-}
+-
+-// body {
+-//   font-family: 'IBM Plex Sans', sans-serif;
+-// }
+-
+ p,
+ h1,
+ h2,
+@@ -37,6 +24,9 @@ hr {
+ }
+ 
+ table {
++  color: var(--global-text-color); // bootstrap hard-codes #212529 here, which reads lighter than the
++  // theme's pure-black body text (--global-text-color); override so tables (e.g. the news list) match
++
+   td,
+   th {
+     font-size: 1rem;
+diff --git a/_sass/_custom.scss b/_sass/_custom.scss
+new file mode 100644
+index 0000000..acbba4f
+--- /dev/null
++++ b/_sass/_custom.scss
+@@ -0,0 +1,169 @@
++/*******************************************************************************
++ * Site-wide typography/ambience, modeled on lydiatliu.github.io.
++ * Keep this last in the @import list in assets/css/main.scss so it can
++ * override the stock theme and _base.scss defaults below it.
++ ******************************************************************************/
++
++body {
++  font-family: Helvetica, Arial, sans-serif;
++  font-weight: 300;
++  color: var(--global-text-color);
++}
++
++.navbar {
++  font-family: "Sora", Helvetica, Arial, sans-serif;
++  font-weight: 600;
++}
++
++.navbar .navbar-brand,
++.navbar .nav-link {
++  color: #333333;
++}
++
++.navbar .nav-link:hover,
++.navbar .nav-link.active {
++  color: var(--global-theme-color);
++}
++
++p,
++li,
++td,
++th {
++  line-height: 1.58;
++}
++
++h1,
++h2,
++h3,
++h4,
++h5,
++h6 {
++  font-family: "Sora", Helvetica, Arial, sans-serif;
++  font-weight: 700;
++}
++
++h1.post-title {
++  font-size: 2.25rem;
++  line-height: 1.08;
++  margin-bottom: 0.65rem;
++}
++
++.post-header {
++  margin-bottom: 2.2rem;
++}
++
++h2 {
++  border-bottom: 1px solid #d5d5d5;
++  font-size: 1.55rem;
++  line-height: 1.2;
++  margin-bottom: 1rem;
++  margin-top: 3rem;
++  padding-bottom: 0.45rem;
++}
++
++h3 {
++  font-size: 1.15rem;
++  margin-top: 2rem;
++}
++
++h4 {
++  color: #555555;
++  font-size: 1rem;
++  margin-top: 1.5rem;
++}
++
++a,
++table.table a {
++  text-decoration: none;
++}
++
++details {
++  margin: 1.25rem 0;
++}
++
++details summary {
++  color: var(--global-theme-color);
++  cursor: pointer;
++  font-weight: 700;
++}
++
++.profile {
++  width: 260px;
++}
++
++.profile img {
++  border-radius: 20%;
++}
++
++.social a {
++  color: var(--global-theme-color);
++}
++
++footer {
++  border-top: 1px solid #d5d5d5;
++  color: #999999;
++  font-size: 0.8rem;
++}
++
++blockquote {
++  border-left-color: var(--global-theme-color);
++}
++
++.post img {
++  max-width: 100%;
++}
++
++.post article > p,
++.post article > .clearfix > p {
++  margin-bottom: 1.15rem;
++}
++
++.news table th {
++  width: 6.5rem !important;
++  padding-right: 0.75rem;
++  white-space: normal;
++}
++
++.news table td {
++  padding-left: 0;
++}
++
++.news ul {
++  margin-bottom: 1.75rem;
++  padding-left: 1.2rem;
++}
++
++@media (min-width: 576px) {
++  .profile.float-left {
++    margin-right: 1.875rem;
++  }
++}
++
++@media (max-width: 575px) {
++  h1.post-title {
++    font-size: 1.85rem;
++  }
++
++  .profile {
++    max-width: 220px;
++    width: 60%;
++  }
++
++  .post-header {
++    margin-bottom: 1.6rem;
++  }
++
++  h2 {
++    font-size: 1.35rem;
++    margin-top: 2.25rem;
++  }
++
++  .news table th {
++    width: 4.75rem !important;
++    padding-right: 0.5rem;
++  }
++
++  .news table td {
++    padding-right: 0;
++  }
++}
+diff --git a/_sass/_themes.scss b/_sass/_themes.scss
+index 82c3e01..f9ba621 100644
+--- a/_sass/_themes.scss
++++ b/_sass/_themes.scss
+@@ -10,10 +10,8 @@
+   --global-code-bg-color: #{$code-bg-color-light};
+   --global-text-color: #{$black-color};
+   --global-text-color-light: #{$grey-color};
+-  // --global-theme-color: #{$purple-color};
+-  // --global-hover-color: #{$purple-color};
+-  --global-theme-color: #{$site-blue-color};
+-  --global-hover-color: #{$site-blue-color};
++  --global-theme-color: #{$purple-color};
++  --global-hover-color: #{$purple-color};
+   --global-hover-text-color: #{$white-color};
+   --global-footer-bg-color: #{$grey-color-dark};
+   --global-footer-text-color: #{$grey-color-light};
+diff --git a/_sass/_variables.scss b/_sass/_variables.scss
+index e730be6..acff7df 100644
+--- a/_sass/_variables.scss
++++ b/_sass/_variables.scss
+@@ -18,7 +18,7 @@ $green-color-lime: #b7d12a !default;
+ $green-color-dark: #009f06 !default;
+ $green-color-light: #ddffdd !default;
+ $green-color-bright: #11d68b !default;
+-$purple-color: #b509ac !default;
++$purple-color: #5eb0cc !default;
+ $light-purple-color: color.adjust($purple-color, $lightness: 25%);
+ $pink-color: #f92080 !default;
+ $pink-color-light: #ffdddd !default;
+@@ -31,7 +31,7 @@ $grey-color-dark: #1c1c1d;
+ $grey-900: #212529;
+ 
+ $white-color: #ffffff !default;
+-$black-color: #000000 !default;
++$black-color: #333333 !default;
+ 
+ // Theme colors
+ 
+diff --git a/assets/css/main.scss b/assets/css/main.scss
+index 8fa1d3c..6944b50 100644
+--- a/assets/css/main.scss
++++ b/assets/css/main.scss
+@@ -15,6 +15,7 @@ $max-content-width: {{ site.max_width }};
+   "cv",
+   "tabs",
+   "typograms",
++  "custom",
+   "font-awesome/fontawesome",
+   "font-awesome/brands",
+   "font-awesome/solid",
